@@ -56,38 +56,6 @@ void Branch::applyMonthlyUpdates()
         ptr->monthlyUpdate();
 }
 
-int Branch::addAccount(std::unique_ptr<Account::Base>& acct)
-{
-    int id = acct->ID;
-    m_accounts.push_back(std::move(acct));
-    return id;
-}
-Account::Base& Branch::findAccount(int searchID) const
-{
-    auto it = std::find_if(
-        m_accounts.begin(), m_accounts.end(),
-        [searchID](const std::unique_ptr<Account::Base>& a)
-          { return a->ID == searchID; }
-    );
-    if (it == m_accounts.end())
-        throw Exception::AccountNotFound(
-            "No account with ID " + std::to_string(searchID)
-    );
-    return **it;
-}
-void Branch::saveBank(const std::string& filename) const
-{
-    std::ofstream file{ filename };
-    if (!file)
-        throw Exception::FileIO("Could not open " + filename);
-    for (const auto& ptr : m_accounts)
-    {
-        file << *ptr << '\n';
-        for (const auto& tx : ptr->history)
-            file << tx << '\n';
-        file << '\n';
-    }
-}
 void Branch::loadBank(const std::string& filename)
 {
     std::ifstream file{ filename };
@@ -111,15 +79,46 @@ void Branch::loadBank(const std::string& filename)
     if (acctPtr)
         addAccount(acctPtr);
 }
-
-void Branch::clearAccounts()
+void Branch::saveBank(const std::string& filename) const
 {
-    m_accounts.clear();
+    std::ofstream file{ filename };
+    if (!file)
+        throw Exception::FileIO("Could not open " + filename);
+    for (const auto& ptr : m_accounts)
+    {
+        file << *ptr << '\n';
+        for (const auto& tx : ptr->history)
+            file << tx << '\n';
+        file << '\n';
+    }
 }
 
-void Branch::printStatement(const Account::Base& acct) const
+void Branch::printStatement(const Account::Base& acct)
 {
     std::cout << acct << '\n';
     for (const auto& record : acct.history)
         std::cout << "  " << record << '\n';
+}
+Account::Base& Branch::findAccount(int searchID) const
+{
+    auto it = std::find_if(
+        m_accounts.begin(), m_accounts.end(),
+        [searchID](const std::unique_ptr<Account::Base>& a)
+          { return a->ID == searchID; }
+    );
+    if (it == m_accounts.end())
+        throw Exception::AccountNotFound(
+            "No account with ID " + std::to_string(searchID)
+    );
+    return **it;
+}
+int Branch::addAccount(std::unique_ptr<Account::Base>& acct)
+{
+    int id = acct->ID;
+    m_accounts.push_back(std::move(acct));
+    return id;
+}
+void Branch::clearAccounts()
+{
+    m_accounts.clear();
 }

@@ -18,16 +18,16 @@ public:
     void printAllStatements() const;
     void applyMonthlyUpdates();
 
-    int addAccount(std::unique_ptr<Account::Base>&);
-    Account::Base& findAccount(int ID) const;
-    void saveBank(const std::string& filename) const;
     void loadBank(const std::string& filename);
+    void saveBank(const std::string& filename) const;
 
 protected:
     std::vector<std::unique_ptr<Account::Base>> m_accounts;
 
+    static void printStatement(const Account::Base&);
+    Account::Base& findAccount(int ID) const;
+    int addAccount(std::unique_ptr<Account::Base>&);
     void clearAccounts();
-    void printStatement(const Account::Base&) const;
 };
 
 #endif
