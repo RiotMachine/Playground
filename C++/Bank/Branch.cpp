@@ -78,16 +78,16 @@ Account::Base& Branch::findAccount(int searchID) const
 void Branch::saveBank(const std::string& filename) const
 {
     std::ofstream file{ filename };
-        if (!file)
-            throw Exception::FileIO("Could not open " + filename);
-        for (const auto& ptr : m_accounts)
-        {
-            file << *ptr << '\n';
-            for (const auto& tx : ptr->history)
-                file << tx << '\n';
-            file << '\n';
-        }
+    if (!file)
+        throw Exception::FileIO("Could not open " + filename);
+    for (const auto& ptr : m_accounts)
+    {
+        file << *ptr << '\n';
+        for (const auto& tx : ptr->history)
+            file << tx << '\n';
+        file << '\n';
     }
+}
 void Branch::loadBank(const std::string& filename)
 {
     std::ifstream file{ filename };

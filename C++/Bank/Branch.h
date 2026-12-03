@@ -1,5 +1,5 @@
-#ifndef BANK_H
-#define BANK_H
+#ifndef BRANCH_H
+#define BRANCH_H
 
 #include "Account.h"
 #include <memory>

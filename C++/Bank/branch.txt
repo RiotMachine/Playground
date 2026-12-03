@@ -1,15 +1,22 @@
-ACCOUNT|savings|1000|Jordan|1290.3|0.02
+ACCOUNT|savings|1000|Jordan|1262.87|0.02
 TX|deposit|250|deposit
 TX|interest|25|monthly interest
 TX|transfer out|10|transfer out
 TX|interest|25.3|monthly interest
+TX|interest|25.806|monthly interest
+TX|withdrawal|78|
+TX|interest|24.7622|monthly interest
 
-ACCOUNT|checking|1001|Priya|-55|100
+ACCOUNT|checking|1001|Priya|-65|100
 TX|withdrawal|250|
 TX|fee|5|monthly maintenance fee
+TX|fee|5|monthly maintenance fee
+TX|fee|5|monthly maintenance fee
 
-ACCOUNT|money market|1002|Jacob|71567.6|0.015|2500
+ACCOUNT|money market|1002|Jacob|73730.7|0.015|2500
 TX|transfer in|10|
 TX|deposit|70000|
 TX|interest|1057.65|monthly interest
+TX|interest|1073.51|monthly interest
+TX|interest|1089.62|monthly interest
 
