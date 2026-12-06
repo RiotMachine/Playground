@@ -9,7 +9,7 @@
 
 namespace Helpers
 {
-    static constexpr int s_maxHashtableBuckets;
+    static constexpr int s_maxHashBuckets{ 1'403'641 };
 
     inline int nextPrimeDouble(int);
     inline int hash(std::string_view, int modulus);
@@ -32,7 +32,7 @@ public:
 
     void insert(const T& value)
     {
-        if (m_buckets < s_maxHashBuckets && loadFactor() > s_maxLoad)
+        if (m_buckets < Helpers::s_maxHashBuckets && loadFactor() > s_maxLoad)
             grow();
         int hashValue{ Helpers::hash(value, m_buckets) };
         m_table[hashValue].insert(value);
@@ -73,8 +73,6 @@ private:
 
 namespace Helpers
 {
-    static constexpr int s_maxHashBuckets{ 1403641 };
-
     int nextPrimeDouble(int x)
     {
         static constexpr int primes[]{
@@ -90,7 +88,9 @@ namespace Helpers
             return s_maxHashBuckets;
 
         x *= 2;
-        for (int i{ }; i < primesSize; ++i)
+        // compiler complains unless I return something after the loop
+        // so not iterating over max array val
+        for (int i{ }; i < primesSize - 1; ++i)
         {
             if (x <= primes[i])
                 return primes[i];
