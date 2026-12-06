@@ -65,17 +65,13 @@ namespace Helpers
 {
     std::string normalize(std::string_view sv)
     {
-        auto isAlnum =
-            [](unsigned char c) -> bool
-            { return std::isalnum(c); };
+        auto notAlnum =
+            [](const unsigned char c) -> bool
+            { return !std::isalnum(c); };
         
-        while (
-            !sv.empty() && !isAlnum(sv.front())
-        )
+        while (!sv.empty() && notAlnum(sv.front()))
             sv.remove_prefix(1);
-        while (
-            !sv.empty() && !isAlnum(sv.back())
-        )
+        while (!sv.empty() && notAlnum(sv.back()))
             sv.remove_suffix(1);
 
         std::string normalized{ };
