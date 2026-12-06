@@ -91,6 +91,7 @@ namespace Helpers
             if (x <= primes[i])
                 return primes[i];
         }
+        return primes[primesSize - 1];
     }
 
     int hash(std::string_view sv, int modulus)
