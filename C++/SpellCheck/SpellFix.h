@@ -79,12 +79,9 @@ namespace Helpers
             sv.remove_suffix(1);
 
         std::string normalized{ };
-        for (char c : sv)
-        {
-            normalized += static_cast<char>(
-                std::tolower(static_cast<unsigned char>(c))
-            );
-        }
+        for (unsigned char c : sv)
+            normalized += static_cast<char>( std::tolower(c) );
+
         return normalized;
     }
 }
