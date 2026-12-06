@@ -21,7 +21,7 @@ class HashTable
 public:
     HashTable(int buckets=5)
       : m_buckets{ buckets },
-        m_table{ std::make_unique<LinkedList<T>[]>(m_buckets) } {}
+        m_table{ std::make_unique<Table>(m_buckets) } {}
 
     bool find(const T& value) const
     {
@@ -39,12 +39,12 @@ public:
     }
 
 private:
-    using Table = std::unique_ptr<LinkedList<T>[]>;
+    using Table = LinkedList<T>[];
 
     static constexpr double s_maxLoad{ 0.75 };
     int m_size{ };
     int m_buckets{ 5 };
-    Table m_table{ };
+    std::unique_ptr<Table> m_table{ };
 
     double loadFactor() const 
     {
@@ -54,8 +54,8 @@ private:
     void grow()
     {
         int newCapacity{ Helpers::nextPrimeDouble(m_buckets) };
-        Table newTable{
-            std::make_unique<LinkedList<T>[]>(newCapacity)
+        std::unique_ptr<Table> newTable{
+            std::make_unique<Table>(newCapacity)
         };
         for (int i{ }; i < m_buckets; ++i)
         {
@@ -74,37 +74,25 @@ namespace Helpers
 {
     int nextPrimeDouble(int x)
     {
-        if (x >= (std::numeric_limits<int>::max() - 1) / 2)
-            return std::numeric_limits<int>::max();
-        int value{ x * 2 + 1 };
         static constexpr int primes[]{
             3, 7, 17, 37, 79, 163, 331, 673, 1361, 2729, 5471, 
             10949, 21911, 43853, 87719, 175447, 350899, 701819,
             1403641
         };
-        int primesSize{ sizeof(primes) / sizeof(primes[0]) };
+        static constexpr int primesSize{
+            sizeof(primes) / sizeof(primes[0])
+        };
+
+        if (x > primes[primesSize - 1])
+            return primes[primesSize - 1];
+
+        x *= 2;
         for (int i{ }; i < primesSize; ++i)
         {
-            if (value <= primes[i])
+            if (x <= primes[i])
                 return primes[i];
         }
-        do
-        {
-            bool isPrime{ true };
-            for (int i{ 3 }; i <= value / i; i += 2)
-            {
-                if (value % i == 0)
-                {
-                    isPrime = false;
-                    break;
-                }
-            }
-            if (isPrime)
-                return value;
-            if (value >= std::numeric_limits<int>::max() - 2)
-                break;
-        } while (value += 2);
-        return std::numeric_limits<int>::max();
+        return primes[primesSize - 1];
     }
 
     int hash(std::string_view sv, int modulus)
@@ -112,11 +100,9 @@ namespace Helpers
         int horner{ }; // using Horner's algorithm
         // modulus and powers of 31 have distributive property
         // doing it piecemeal avoids overflow
-        for (const char c : sv)
+        for (const unsigned char c : sv)
         {
-            int charHash{ 
-                (horner + static_cast<unsigned char>(c)) * 31
-            };
+            int charHash{ (horner + c) * 31 };
             horner = charHash % modulus;
         }
         return horner;

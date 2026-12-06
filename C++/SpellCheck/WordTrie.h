@@ -45,10 +45,10 @@ public:
 private:
     struct Node
     {
-        using LinkArr = std::unique_ptr<std::unique_ptr<Node>[]>;
+        using LinkArr = std::unique_ptr<Node>[];
 
         bool endsWord{ };
-        LinkArr links{ std::make_unique<std::unique_ptr<Node>[]>(N) };
+        std::unique_ptr<LinkArr> links{ std::make_unique<LinkArr>(N) };
     };
 
     Node m_root{ };
