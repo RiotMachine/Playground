@@ -82,7 +82,7 @@ namespace Helpers
             sizeof(primes) / sizeof(primes[0])
         };
 
-        if (x > primes[primesSize - 1])
+        if (x > primes[primesSize - 1] / 2)
             return primes[primesSize - 1];
 
         x *= 2;
