@@ -11,7 +11,7 @@
 #include <string>
 #include <string_view>
 
-namespace SpellFixHelpers
+namespace Helpers
 {
     inline std::string normalize(std::string_view);
 }
@@ -27,7 +27,7 @@ public:
         std::string word;
         while (std::getline(file, word))
         {
-            word = SpellFixHelpers::normalize(word);
+            word = Helpers::normalize(word);
             m_spellcheck.insert(word);
             m_suggestions.insert(word);
         }
@@ -42,7 +42,7 @@ public:
         std::string token;
         while (file >> token)
         {
-            token = SpellFixHelpers::normalize(token);
+            token = Helpers::normalize(token);
             if (!token.empty() && !m_spellcheck.find(token))
                 m_misspeltWords.insert(token);
         }
@@ -61,7 +61,7 @@ private:
     WordTrie<>              m_suggestions;
 };
 
-namespace SpellFixHelpers
+namespace Helpers
 {
     std::string normalize(std::string_view sv)
     {

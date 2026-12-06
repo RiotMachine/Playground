@@ -8,7 +8,7 @@
 #include <string_view>
 #include <utility>
 
-namespace HashHelpers
+namespace Helpers
 {
     inline int nextPrimeDouble(int);
     inline int hash(std::string_view, int modulus);
@@ -25,7 +25,7 @@ public:
 
     bool find(const T& value) const
     {
-        int hashValue{ HashHelpers::hash(value, m_buckets) };
+        int hashValue{ Helpers::hash(value, m_buckets) };
         return m_table[hashValue].find(value);
     }
 
@@ -33,7 +33,7 @@ public:
     {
         if (loadFactor() > s_maxLoad)
             grow();
-        int hashValue{ HashHelpers::hash(value, m_buckets) };
+        int hashValue{ Helpers::hash(value, m_buckets) };
         m_table[hashValue].insert(value);
         ++m_size;
     }
@@ -53,7 +53,7 @@ private:
 
     void grow()
     {
-        int newCapacity{ HashHelpers::nextPrimeDouble(m_buckets) };
+        int newCapacity{ Helpers::nextPrimeDouble(m_buckets) };
         Table newTable{
             std::make_unique<LinkedList<T>[]>(newCapacity)
         };
@@ -61,7 +61,7 @@ private:
         {
             for (const T& element : m_table[i])
             {
-                int newHash{ HashHelpers::hash(element, newCapacity) };
+                int newHash{ Helpers::hash(element, newCapacity) };
                 newTable[newHash].insert(element);
             }
         }
@@ -70,7 +70,7 @@ private:
     }
 };
 
-namespace HashHelpers
+namespace Helpers
 {
     int nextPrimeDouble(int x)
     {

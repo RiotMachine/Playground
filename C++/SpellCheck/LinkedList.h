@@ -40,7 +40,7 @@ public:
 
     void remove(const T& value)
     {
-        Node* previous{ };
+        Iterator previous{ };
         Iterator it{ begin() };
         while (it != end())
         {
@@ -52,7 +52,7 @@ public:
                     m_head = std::move(m_head->next);
                 break;
             }
-            previous = it.m_ptr;
+            ++previous;
             ++it;
         }
     }

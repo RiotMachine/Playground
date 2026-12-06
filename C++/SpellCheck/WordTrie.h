@@ -5,7 +5,7 @@
 #include <memory>
 #include <string_view>
 
-namespace WordTrieHelpers
+namespace Helpers
 {
     inline int asciiToIndex(char);
 }
@@ -21,7 +21,7 @@ public:
         const Node* traverser{ &m_root };
         for (const char c : sv)
         {
-            int index{ WordTrieHelpers::asciiToIndex(c) };
+            int index{ Helpers::asciiToIndex(c) };
             if (!traverser->links[index])
                 return false;
             traverser = traverser->links[index].get();
@@ -34,7 +34,7 @@ public:
         Node* traverser{ &m_root };
         for (const char c : sv)
         {
-            int index{ WordTrieHelpers::asciiToIndex(c) };
+            int index{ Helpers::asciiToIndex(c) };
             if (!traverser->links[index])
                 traverser->links[index] = std::make_unique<Node>();
             traverser = traverser->links[index].get();
@@ -54,7 +54,7 @@ private:
     Node m_root{ };
 };
 
-namespace WordTrieHelpers
+namespace Helpers
 {
     int asciiToIndex(char c)
     {
