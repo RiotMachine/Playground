@@ -1,0 +1,7 @@
+{% extends "resources/base.html" %}
+
+{% block content %}
+    {% for post in feedback %}
+    <p class="text-break">{{ post.name }} says {{ post.text }}</p>
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "resources/base.html" %}
+
+{% load static %}
+
+{% block content %}
+<div class="row">
+  <div class="col">
+    <h2>Resources</h2>
+    <ul>
+      {% for resource in resources %}
+      <li><a href="{% url 'resource_page' resource.id %}">
+      {{ resource.name }}
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="col">
+    <img src="{% static 'resources/library.jpeg' %}" class="img-fluid">
+  </div>
+</div>
+{% endblock %}
